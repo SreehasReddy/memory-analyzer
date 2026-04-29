@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Allocation Strategy Analyser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>🧠 Memory Analyser</h2>
+
+            <div class="panel">
+                <h3>Memory Blocks</h3>
+                <div class="input-row">
+                    <input type="number" id="block-size" placeholder="Block size (KB)">
+                    <button onclick="addMemoryBlock()">Add Block</button>
+                </div>
+                <button onclick="generateDefaultBlocks()">Load Default Blocks</button>
+                <div id="block-list"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Processes</h3>
+                <div id="processes"></div>
+                <button onclick="addProcess()">➕ Add Process</button>
+                <button onclick="generateRandom()">🎲 Random</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="controls">
+                <select id="algorithm">
+                    <option value="first">First Fit</option>
+                    <option value="best">Best Fit</option>
+                    <option value="worst">Worst Fit</option>
+                    <option value="next">Next Fit</option>
+                </select>
+                <button onclick="runSimulation()">▶ Run Simulation</button>
+                <button onclick="resetMemory()">🔄 Reset</button>
+                <button onclick="compactMemory()">📦 Compact</button>
+            </div>
+
+            <div id="memory-container"></div>
+
+            <div class="metrics">
+                <div>Internal Fragmentation: <span id="internal-frag">0%</span></div>
+                <div>Success Rate: <span id="success-rate">0%</span></div>
+                <div>Processes Allocated: <span id="allocated-count">0/0</span></div>
+                <div>Total Memory: <span id="total-memory">0KB</span></div>
+            </div>
+
+            <div class="log-box">
+                <h3>Allocation Log</h3>
+                <div id="log"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Add Process</h3>
+            <input type="number" id="process-size" placeholder="Process Size (KB)" min="10" max="500">
+            <div class="modal-buttons">
+                <button onclick="saveProcess()">Save</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
